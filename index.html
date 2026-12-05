@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>卡力當｜3D 動畫師作品集</title>
+<meta name="description" content="3D 動畫師卡力當的作品集：Netflix《消失的裂痕》特效調整、電影《高寮大劫》攝影機反求、《天外星原：魔女覺醒》AI 影像生成。">
+<meta name="theme-color" content="#0d1018">
+<meta property="og:url" content="https://kldvwjmzr9pfm-beep.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="卡力當｜3D 動畫師作品集">
+<meta property="og:description" content="走進一座台灣老屋，看看我做過的影視特效、攝影機追蹤與 AI 影像。">
+<meta property="og:image" content="https://kldvwjmzr9pfm-beep.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
+<link rel="preload" as="image" href="img/hero-1920.webp" imagesrcset="img/hero-960.webp 960w, img/hero-1920.webp 1920w" imagesizes="100vw">
+<style>
+/* VOICE: 夜裡走進一座台灣老屋，安靜、溫暖，像動畫短片的開場鏡頭
+   IDEA: 作品集是一趟參觀路線：庭院 → 展間 → 工作室 → 老屋 → 燈下道別
+   PICTURE: 每一站都是卡力當自己的 3D 場景渲染，滿版、緩慢推鏡，畫面上有可點的發光標記
+   COLOUR and TYPE: 夜藍黑、燈籠琥珀、紙窗米白；標題 Noto Serif TC 粗體（老屋匾額感）+ 內文 Noto Sans TC
+   LAYOUT: 固定頂欄（名字、章節、進度）；每章＝滿版場景＋下方內容；手機直式裁切保留焦點 */
+:root{--bg:#0d1018;--bg2:#141925;--card:#161c29;--line:#273047;--ink:#f4efe4;--mute:#a9b1c2;--amber:#f2b45a;--amber2:#ffd89a;--paper:#efe6d2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:var(--amber)}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.serif{font-family:"Noto Serif TC",serif}
+/* 頂欄 */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:16px;padding:10px max(16px,env(safe-area-inset-left)) 10px max(16px,env(safe-area-inset-right));background:linear-gradient(#0d1018ee,#0d101800);transition:background .3s}
+.top.solid{background:#0d1018f2;box-shadow:0 1px 0 var(--line)}
+.brand{font-weight:900;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;font-weight:700}
+.nav a.on{color:var(--amber);background:#f2b45a18}
+.prog{display:flex;align-items:center;gap:2px;color:#4b5571;font-size:15px;flex:none}.prog b{color:var(--amber)}
+/* 場景 */
+.scene{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#05070c}
+.scene img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:var(--fx,50%) var(--fy,50%);transform:translate3d(var(--px,0),var(--py,0),0) scale(1.02);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.scene.in img{animation:push 18s ease-out both}
+@keyframes push{from{scale:1}to{scale:1.07}}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d101899 0,#0d101800 22%,#0d101800 50%,#0d1018 100%);pointer-events:none}
+.cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 max(5vw,20px) clamp(28px,6vh,64px);max-width:1240px;margin:0 auto}
+.step{color:var(--amber);font-weight:700;font-size:15px;letter-spacing:.04em;text-shadow:0 1px 10px #000}
+.cap h1,.cap h2{margin:6px 0 8px;font-size:clamp(34px,6vw,64px);line-height:1.08;font-weight:900;text-wrap:balance;text-shadow:0 2px 24px #000a}
+.cap p{margin:0;max-width:40ch;color:#e6e0d3;font-size:17px;text-shadow:0 1px 12px #000c}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--amber);color:#2a1a06;font-weight:700;padding:0 18px;text-decoration:none;border-radius:10px;min-height:46px}
+.btn.ghost{background:#0d1018aa;color:var(--ink);box-shadow:inset 0 0 0 1px #ffffff40;backdrop-filter:blur(6px)}
+/* 熱點 */
+.hs{position:absolute;inset:0;z-index:3;pointer-events:none}
+.dot{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;background:none;padding:0;color:var(--ink);font-weight:700;font-size:14px;min-height:44px}
+.dot i{width:18px;height:18px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px #f2b45a55,0 0 22px 4px #f2b45aaa;animation:ping 2.2s infinite;flex:none}
+.dot span{background:#0d1018d9;border:1px solid #f2b45a77;padding:3px 10px;border-radius:8px;white-space:nowrap;opacity:0;transform:translateX(-4px);transition:.25s}
+.dot:hover span,.dot:focus-visible span,.scene.labels .dot span{opacity:1;transform:none}
+.dot.flip{flex-direction:row-reverse}.dot.flip span{transform:translateX(4px)}
+.dot.seen i{background:var(--paper);box-shadow:0 0 0 4px #efe6d244;animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 #f2b45aaa,0 0 22px 4px #f2b45aaa}70%{box-shadow:0 0 0 14px #f2b45a00,0 0 22px 4px #f2b45aaa}100%{box-shadow:0 0 0 0 #f2b45a00,0 0 22px 4px #f2b45aaa}}
+.hint{position:absolute;right:max(5vw,20px);bottom:clamp(28px,6vh,64px);z-index:2;color:var(--mute);font-size:13px}
+.down{position:absolute;left:50%;bottom:14px;z-index:2;translate:-50% 0;color:var(--mute);font-size:13px;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+.down::after{content:"";width:1px;height:28px;background:linear-gradient(var(--amber),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* 內容 */
+.body{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,20px) clamp(56px,8vw,110px)}
+.lead{font-size:18px;max-width:62ch;color:#ddd6c8;margin:0 0 28px}
+.works{display:grid;gap:18px}
+.work{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;scroll-margin-top:80px}
+.work canvas{width:100%;aspect-ratio:16/9;border-radius:8px;image-rendering:pixelated;display:block}
+.work .note{font-size:13px;color:#7c869c;margin-top:6px}
+.work h3{margin:0 0 8px;font-size:21px;line-height:1.35}
+.work p{margin:0 0 10px;font-size:15.5px;color:#d9d3c6}
+.lbl{color:var(--amber);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}.chips li{font-size:13px;background:#232b40;padding:2px 10px;border-radius:99px}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px}.links a{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:36px}.links a::after{content:"→";margin-left:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;padding:0;margin:0 0 28px;list-style:none}
+.grid2 li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.grid2 b{display:block;font-size:17px;margin-bottom:2px}.grid2 span{color:var(--mute);font-size:15px}
+.tools{display:grid;gap:10px;margin:0}.tools div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.tools dt{font-weight:700;color:var(--mute)}.tools dd{margin:0}
+h3.sub{font-size:19px;margin:0 0 12px}
+.about p{max-width:65ch;font-size:17px;color:#ddd6c8}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;padding:0;margin:24px 0 0;list-style:none}
+.facts li{border-left:3px solid var(--amber);padding:4px 0 4px 12px;color:var(--mute);font-size:15px}.facts b{display:block;color:var(--ink);font-size:16px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;max-width:620px}
+.mail code{font-size:clamp(16px,2.4vw,20px);font-family:inherit;font-weight:700;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,20px) calc(28px + env(safe-area-inset-bottom));color:#7c869c;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;max-width:1240px;margin:0 auto}
+/* 對話框 */
+.veil{position:fixed;inset:0;z-index:40;background:#05070ccc;display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.veil.on{display:flex}
+.box{background:var(--card);border:1px solid #f2b45a55;border-radius:16px;width:min(640px,100%);max-height:86svh;overflow:auto;padding:clamp(18px,3vw,28px);box-shadow:0 30px 60px #000a}
+.box .x{float:right;width:44px;background:#232b40;color:var(--ink);font-weight:700;margin:0 0 8px 12px}
+.box h3{margin:0 0 10px;font-size:22px;line-height:1.3}.box canvas{width:100%;aspect-ratio:16/9;border-radius:8px;image-rendering:pixelated;margin:4px 0 14px}
+.box p{color:#d9d3c6}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));z-index:50;translate:-50% 160px;background:var(--amber);color:#2a1a06;font-weight:700;padding:10px 18px;border-radius:12px;transition:translate .4s;width:max-content;max-width:90vw;text-align:center}
+.toast.on{translate:-50% 0}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}.reveal.on{opacity:1;transform:none}
+@media(max-width:760px){
+  .brand{font-size:16px}.prog{display:none}.nav a{padding:8px 9px;font-size:14px}
+  .scene{height:88svh}.scene img{inset:0;width:100%;height:100%}
+  .cap p{font-size:16px}.hint,.down{display:none}
+  .work{grid-template-columns:minmax(0,1fr);padding:14px}
+  .tools div{grid-template-columns:minmax(0,1fr);gap:6px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scene.in img{animation:none}.dot i,.down::after{animation:none}.reveal{opacity:1;transform:none;transition:none}.scene img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <a class="brand serif" href="#hall">卡力當</a>
+  <nav class="nav" aria-label="章節">
+    <a href="#works">作品</a><a href="#skills">技能</a><a href="#about">關於我</a><a href="#contact">聯絡</a>
+  </nav>
+  <div class="prog" id="prog" aria-label="參觀進度"></div>
+</header>
+
+<main>
+<!-- 第一站：庭院 -->
+<section id="hall" data-chap="hall">
+  <div class="scene" style="--fx:52%;--fy:60%">
+    <img src="img/hero-1920.webp" srcset="img/hero-960.webp 960w, img/hero-1920.webp 1920w" sizes="100vw" alt="夜晚的台灣老屋庭院，左右兩棟紅瓦平房的紙窗透出燈光，中間是老樹與石燈籠" fetchpriority="high">
+    <div class="hs" data-for="hall"></div>
+    <div class="cap">
+      <div class="step">3D 動畫師・影視特效・攝影機追蹤・AI 影像生成</div>
+      <h1 class="serif">歡迎來到卡力當的老屋</h1>
+      <p>歡迎走進這座台灣老屋。右邊是展間，左邊是工作室，後面是老屋。往下走，或點畫面上的光點。</p>
+      <div class="cta"><a class="btn" href="#works">開始參觀</a><a class="btn ghost" href="#contact">直接聯絡</a></div>
+    </div>
+    <a class="down" href="#works">往下走</a>
+  </div>
+</section>
+
+<!-- 第二站：展間 -->
+<section id="works" data-chap="works">
+  <div class="scene" style="--fx:48%;--fy:45%">
+    <img src="img/gallery-1920.webp" srcset="img/gallery-960.webp 960w, img/gallery-1920.webp 1920w" sizes="100vw" alt="展間內部，木構屋架下掛著燈籠，牆上三塊展示板" loading="lazy">
+    <div class="hs" data-for="works"></div>
+    <div class="cap"><div class="step">第一站・展間</div><h2 class="serif">作品</h2><p>三塊展示板，三個參與過的作品。點板子看細節。</p></div>
+    <div class="hint">點發光的點看作品</div>
+  </div>
+  <div class="body"><div class="works" id="workList"></div></div>
+</section>
+
+<!-- 第三站：工作室 -->
+<section id="skills" data-chap="skills">
+  <div class="scene" style="--fx:40%;--fy:55%">
+    <img src="img/studio-1920.webp" srcset="img/studio-960.webp 960w, img/studio-1920.webp 1920w" sizes="100vw" alt="工作室內部，紙窗前的書桌上有兩台螢幕，右側立著畫架" loading="lazy">
+    <div class="hs" data-for="skills"></div>
+    <div class="cap"><div class="step">第二站・工作室</div><h2 class="serif">技能與工具</h2><p>這裡是我每天工作的地方。</p></div>
+  </div>
+  <div class="body"><h3 class="sub">能力</h3><ul class="grid2" id="abilities"></ul><h3 class="sub">常用工具</h3><dl class="tools" id="tools"></dl></div>
+</section>
+
+<!-- 第四站：老屋 -->
+<section id="about" data-chap="about">
+  <div class="scene" style="--fx:45%;--fy:55%">
+    <img src="img/about-1920.webp" srcset="img/about-960.webp 960w, img/about-1920.webp 1920w" sizes="100vw" alt="庭院後方的白牆與老屋屋頂，前面有老樹、石燈籠和蕨類" loading="lazy">
+    <div class="hs" data-for="about"></div>
+    <div class="cap"><div class="step">第三站・老屋</div><h2 class="serif">關於我</h2></div>
+  </div>
+  <div class="body about" id="aboutBody"></div>
+</section>
+
+<!-- 第五站：道別 -->
+<section id="contact" data-chap="contact">
+  <div class="scene" style="--fx:50%;--fy:60%">
+    <img src="img/contact-1920.webp" srcset="img/contact-960.webp 960w, img/contact-1920.webp 1920w" sizes="100vw" alt="從高處回望整座庭院" loading="lazy">
+    <div class="cap"><div class="step">最後一站</div><h2 class="serif">一起把想像做成畫面</h2><p id="contactText"></p></div>
+  </div>
+  <div class="body" id="contactBody"></div>
+</section>
+</main>
+<footer><span>© 2026 卡力當・3D 動畫師</span><span>場景：台灣老屋 3D 模型｜作品縮圖為像素示意圖，非官方劇照</span></footer>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box" id="box"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CONFIG={
+  about:{title:'關於我',tag:'小屋・ABOUT',
+    text:['我是卡力當，一名 3D 動畫師，參與過影集、電影與遊戲宣傳影片的製作，工作範圍涵蓋 Houdini 特效調整、攝影機反求與 3D 場景對位，以及 AI 影像與影片生成。',
+          '在 Netflix 影集《消失的裂痕》中，我接手 Houdini 特效工程，依導演的意見調整鏡面碎裂與血痕的表演；在電影《高寮大劫》裡，我從實拍畫面反求攝影機，讓 3D 場景與鏡頭準確貼合；在遊戲《天外星原：魔女覺醒》的形象影片中，我用 AI 工具生成畫面與影片片段。',
+          '我熟悉 Blender、Maya、Houdini、ZBrush 等 3D 工具，也會用 ComfyUI 建立 AI 生成流程。我喜歡在技術與畫面之間找到平衡，讓每個特效、每顆鏡頭都為故事服務。歡迎聯絡我，一起把想像做成畫面。'],
+    facts:['職稱：3D 動畫師','領域：影集・電影・遊戲影片','專長：特效・攝影機追蹤・AI 生成','主力工具：Houdini・Blender・Maya']},
+  projects:{title:'作品藝廊',tag:'藝廊・PROJECTS',items:[
+    {k:'mirror',name:'Netflix 影集《消失的裂痕》',year:2026,
+     info:'Netflix 台灣原創懸疑影集，全 6 集，張亨如執導、楊念純編劇，楊謹華、張孝全主演，2026 年 9 月 29 日上線。故事從失蹤男孩的母親在鏡子裂痕中看見兒子身影開始，延伸到平行世界。',
+     role:'接手團隊特效師建立的 Houdini 工程檔，依導演要求調整鏡面碎裂與血痕效果的表演，並輸出修改後的特效。',
+     tags:['Houdini','特效調整','鏡面碎裂'],links:[['在 Netflix 觀看','https://www.netflix.com/tw/title/82835340']]},
+    {k:'prison',name:'電影《高寮大劫》',year:2026,
+     info:'臺灣犯罪動作電影，黃朝亮執導，李銘順、金士傑、陳以文、王陽明、鄭人碩等主演，描寫六名囚犯策劃越獄的故事，2026 年 12 月 4 日全台上映。',
+     role:'根據實拍畫面反求攝影機，並完成 3D 場景與畫面的對位。',
+     tags:['攝影機反求','3D 場景對位','PFtrack'],links:[['YouTube 影片','https://www.youtube.com/watch?v=Ch2DrG4xHYo']]},
+    {k:'witch',name:'遊戲形象影片《天外星原：魔女覺醒》',year:2026,
+     info:'異星大世界魔幻冒險 MMO，玩家以魔族身分降臨異星、尋找本命契約獸，2026 年 11 月於雙平台上市。',
+     role:'負責部分鏡頭的 AI 影像生成，包括製作單張畫面與生成影片片段。影片 1 從 0:35 開始的片段，以及影片 2 在 0:36 的片段，都是我參與製作的鏡頭。',
+     tags:['AI 影像生成','AI 影片生成','ComfyUI'],links:[['影片 1：0:35 起','https://www.youtube.com/watch?v=swLLuFIWDs4&t=35s'],['影片 2：0:36','https://www.youtube.com/watch?v=a4L6xtl1FsU&t=36s'],['遊戲官網','https://silverwingtw.com/']]}]},
+  skills:{title:'工作坊',tag:'工作坊・SKILLS',
+    abilities:[['3D 建模','從造型到細節雕刻與貼圖'],['動畫','角色、鏡頭與特效表演'],['AI 生成','單張畫面與影片片段生成'],['特效與追蹤','Houdini 特效、攝影機反求與場景對位']],
+    tools:[['3D 軟體',['Blender','Maya','Houdini','ZBrush','Substance 3D Painter']],['即時渲染',['Unreal Engine','Twinmotion']],['AI 工具',['ComfyUI']],['追蹤與後製',['PFtrack','After Effects','Photoshop','Premiere Pro']]]},
+  contact:{title:'花園信箱',tag:'信箱・CONTACT',email:'dang.create.chaos@gmail.com',
+    text:'歡迎聯絡我討論 3D 動畫、特效或 AI 影像相關的合作。',
+    links:[['Instagram：@x1a0ka','https://www.instagram.com/x1a0ka']]},
+};
+function pxArt(k){const c=document.createElement('canvas');c.width=64;c.height=36;const g=c.getContext('2d');
+  const r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+  const line=(x0,y0,x1,y1,col)=>{const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0));for(let i=0;i<=n;i++)r(Math.round(x0+(x1-x0)*i/n),Math.round(y0+(y1-y0)*i/n),1,1,col)};
+  const grad=(a,b)=>{for(let y=0;y<36;y++){const t=y/35,m=i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t);r(0,y,64,1,`rgb(${m(1)},${m(3)},${m(5)})`)}};
+  const stars=(n,col)=>{for(let i=0;i<n;i++){const s=Math.sin(i*91.7)*1e4;r(Math.floor((s-Math.floor(s))*64),Math.floor(Math.abs(Math.sin(i*13.1))*20),1,1,col)}};
+  if(k==='mirror'){grad('#1b1724','#2c1f26');r(0,30,64,6,'#21171b');
+    r(19,2,26,30,'#8a7a52');r(20,3,24,28,'#c9b47c');r(22,5,20,24,'#3f5c78');
+    for(let i=0;i<20;i++)r(22+i,5+Math.floor(i*1.2),2,1,'#56789a');
+    r(31,10,3,3,'#24313f');r(30,13,5,9,'#24313f');r(29,14,1,5,'#24313f');r(35,14,1,5,'#24313f');
+    const cx=36,cy=12;[[22,6],[42,5],[41,28],[24,27],[22,17],[33,28],[42,16]].forEach(([x,y])=>line(cx,cy,x,y,'#e9f3ff'));
+    line(cx,cy,28,8,'#b8cde0');r(cx-1,cy-1,3,3,'#ffffff');
+    [[38,15,7],[40,20,6],[27,22,5],[34,24,6]].forEach(([x,y,l])=>{r(x,y,1,l,'#9e1b25');r(x,y+l,1,1,'#c0283a');r(x+1,y+1,1,l-3,'#6e0f18')});
+    r(10,22,3,8,'#e8d9b0');r(11,20,1,2,'#ffcf5a');r(10,19,3,1,'#ff9a3a')}
+  if(k==='prison'){grad('#0e1430','#2b2652');stars(14,'#cfd8ff');
+    for(let y=14;y<30;y++)r(0,y,64,1,y%3===2?'#46454d':'#5d5c65');for(let y=14;y<30;y+=3)for(let x=(y%6?0:4);x<64;x+=8)r(x,y,1,2,'#46454d');
+    for(let x=0;x<64;x+=2)r(x,12+(x%4?1:0),1,1,'#9a9aa2');
+    r(48,3,9,11,'#3a3940');r(47,2,11,2,'#2a2930');r(50,5,5,3,'#ffe28a');
+    g.fillStyle='rgba(255,226,138,.28)';g.beginPath();g.moveTo(52,7);g.lineTo(14,30);g.lineTo(30,30);g.fill();
+    r(0,30,64,6,'#1b1b20');
+    [[20,20],[36,17],[44,26],[9,24],[58,20]].forEach(([x,y])=>{r(x-1,y,3,1,'#5dff8a');r(x,y-1,1,3,'#5dff8a')});
+    for(let x=0;x<64;x+=12){r(x,0,3,36,'#24242a');r(x,0,1,36,'#4a4a52')}r(0,0,64,2,'#24242a')}
+  if(k==='witch'){grad('#1a0f3a','#6a2c7c');stars(22,'#fff2c8');
+    g.fillStyle='#c46b8a';g.beginPath();g.arc(47,11,9,0,7);g.fill();g.fillStyle='#e79bb3';g.beginPath();g.arc(45,9,6,0,7);g.fill();
+    g.strokeStyle='#f2c46b';g.lineWidth=1;g.beginPath();g.ellipse(47,11,14,3,-.25,0,7);g.stroke();
+    g.fillStyle='#d9e8ff';g.beginPath();g.arc(12,7,3,0,7);g.fill();
+    g.fillStyle='#160c22';g.beginPath();g.moveTo(0,36);g.lineTo(0,25);g.lineTo(20,23);g.lineTo(34,26);g.lineTo(40,36);g.fill();r(34,32,30,4,'#211232');
+    r(25,12,4,1,'#140a1e');r(26,10,2,2,'#140a1e');r(27,8,1,2,'#140a1e');r(26,13,3,3,'#f1c9a0');
+    r(25,16,5,6,'#c0263a');r(24,17,1,5,'#8f1a2a');r(30,17,2,4,'#8f1a2a');r(25,22,2,1,'#140a1e');r(28,22,2,1,'#140a1e');
+    line(22,15,18,20,'#ffd6a0');line(32,15,37,19,'#ffd6a0');r(17,20,1,1,'#fff');r(37,19,1,1,'#fff');
+    [[8,22],[14,21],[45,31],[54,30],[60,31]].forEach(([x,y])=>{r(x,y,1,3,'#2fd8c8');r(x-1,y,3,1,'#9ffff2')})}
+  return c}
+const ART={mirror:pxArt('mirror'),prison:pxArt('prison'),witch:pxArt('witch')};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const paint=root=>root.querySelectorAll('canvas[data-k]').forEach(cn=>{const x=cn.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(ART[cn.dataset.k],0,0)});
+
+/* ---- 內容 ---- */
+const P=CONFIG.projects.items,S=CONFIG.skills,A=CONFIG.about,C=CONFIG.contact;
+const linksHTML=p=>p.links&&p.links.length?`<div class="links">${p.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>`:'';
+$('workList').innerHTML=P.map((p,i)=>`<article class="work reveal" id="work-${i}"><div><canvas width="64" height="36" data-k="${esc(p.k)}" role="img" aria-label="${esc(p.name)} 的像素示意圖"></canvas><div class="note">像素示意圖，非官方圖片</div></div>
+  <div><h3>${esc(p.name)}</h3><p><span class="lbl">作品：</span>${esc(p.info)}</p><p><span class="lbl">我的工作：</span>${esc(p.role)}</p><ul class="chips"><li>${esc(p.year)}</li>${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${linksHTML(p)}</div></article>`).join('');
+$('abilities').innerHTML=S.abilities.map(([n,d])=>`<li class="reveal"><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join('');
+$('tools').innerHTML=S.tools.map(([g,ts])=>`<div class="reveal"><dt>${esc(g)}</dt><dd><ul class="chips">${ts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></dd></div>`).join('');
+$('aboutBody').innerHTML=A.text.map(t=>`<p class="reveal">${esc(t)}</p>`).join('')+`<ul class="facts">${A.facts.map(f=>{const [k,v]=f.split('：');return `<li class="reveal">${esc(k)}<b>${esc(v||'')}</b></li>`}).join('')}</ul>`;
+$('contactText').textContent=C.text;
+$('contactBody').innerHTML=`<div class="mail reveal"><code>${esc(C.email)}</code><button class="btn" id="copy" type="button">複製信箱</button><a class="btn ghost" href="mailto:${esc(C.email)}">寫信給我</a></div>
+  <div class="links reveal" style="margin-top:16px">${C.links.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</div>`;
+paint(document);
+$('copy').addEventListener('click',e=>{const b=e.currentTarget;const done=()=>{b.textContent='已複製！';setTimeout(()=>b.textContent='複製信箱',2000)};
+  if(navigator.clipboard)navigator.clipboard.writeText(C.email).then(done,()=>b.textContent='請手動複製');else b.textContent='請手動複製'});
+
+/* ---- 熱點（以圖片百分比座標，換算 object-fit:cover 後的位置） ---- */
+const HOTS={
+  hall:[{x:73,y:57,t:'展間・作品',go:'works'},{x:34,y:57,t:'工作室・技能',go:'skills'},{x:52,y:60,t:'老屋・關於我',go:'about'}],
+  works:P.map((p,i)=>({x:[30.5,46.5,64.5][i]??50,y:45,t:p.name.replace(/^.*?《/,'《'),open:i})),
+  skills:[{x:30,y:49,t:'常用工具',dlg:'tools'},{x:75,y:66,t:'能力',dlg:'abilities'}],
+  about:[{x:21,y:60,t:'我是誰',dlg:'about'},{x:66,y:73,t:'聯絡我',go:'contact'}]};
+const dots=[];
+document.querySelectorAll('.hs').forEach(hs=>{const sc=hs.closest('.scene'),img=sc.querySelector('img');
+  (HOTS[hs.dataset.for]||[]).forEach(h=>{const b=document.createElement('button');b.type='button';b.className='dot';b.innerHTML=`<i></i><span>${esc(h.t)}</span>`;b.setAttribute('aria-label',h.t);
+    b.addEventListener('click',()=>act(h,b));hs.appendChild(b);dots.push({b,h,sc,img})})});
+function place(){dots.forEach(({b,h,sc,img})=>{const W=sc.clientWidth,H=sc.clientHeight,iw=img.naturalWidth||1920,ih=img.naturalHeight||1080;
+  const r=img.getBoundingClientRect(),s=sc.getBoundingClientRect();const cw=r.width,ch=r.height,k=Math.max(cw/iw,ch/ih),dw=iw*k,dh=ih*k;
+  const cs=getComputedStyle(sc),fx=parseFloat(cs.getPropertyValue('--fx'))/100||.5,fy=parseFloat(cs.getPropertyValue('--fy'))/100||.5;
+  const ox=(cw-dw)*fx,oy=(ch-dh)*fy,x=r.left-s.left+ox+h.x/100*dw,y=r.top-s.top+oy+h.y/100*dh;
+  const cap=sc.querySelector('.cap'),capTop=cap?cap.getBoundingClientRect().top-s.top-24:H-150;
+  const vis=x>16&&x<W-16&&y>70&&y<capTop;b.style.display=vis?'':'none';b.style.left=x+'px';b.style.top=y+'px';b.classList.toggle('flip',x>W*.6)})}
+document.querySelectorAll('.scene img').forEach(i=>i.complete?0:i.addEventListener('load',place));
+addEventListener('resize',place);place();
+const live=new Set();const vio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?live.add(e.target):live.delete(e.target)));document.querySelectorAll('.scene').forEach(s=>vio.observe(s));
+let lastP=0;(function tick(t){if(t-lastP>120&&live.size){lastP=t;place()}requestAnimationFrame(tick)})(0);
+
+/* ---- 對話框 ---- */
+const veil=$('veil'),box=$('box');let lastFocus=null;
+function show(html){lastFocus=document.activeElement;box.innerHTML=`<button class="x" type="button" aria-label="關閉">✕</button>`+html;paint(box);veil.classList.add('on');box.scrollTop=0;box.querySelector('.x').focus()}
+function close(){veil.classList.remove('on');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+veil.addEventListener('click',e=>{if(e.target===veil||e.target.closest('.x'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&veil.classList.contains('on'))close()});
+const DLG={tools:()=>`<h3 id="dlgT">常用工具</h3>${S.tools.map(([g,ts])=>`<p><span class="lbl">${esc(g)}：</span>${ts.map(esc).join('、')}</p>`).join('')}`,
+  abilities:()=>`<h3 id="dlgT">能力</h3>${S.abilities.map(([n,d])=>`<p><span class="lbl">${esc(n)}：</span>${esc(d)}</p>`).join('')}`,
+  about:()=>`<h3 id="dlgT">我是誰</h3>${A.text.slice(0,1).map(t=>`<p>${esc(t)}</p>`).join('')}<p><a href="#about" data-close>繼續閱讀</a></p>`};
+function act(h,b){b.classList.add('seen');
+  if(h.go){document.getElementById(h.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+  if(h.open!=null){const p=P[h.open];show(`<canvas width="64" height="36" data-k="${esc(p.k)}"></canvas><h3 id="dlgT">${esc(p.name)}</h3><p><span class="lbl">作品：</span>${esc(p.info)}</p><p><span class="lbl">我的工作：</span>${esc(p.role)}</p>${linksHTML(p)}`);return}
+  show(DLG[h.dlg]())}
+box.addEventListener('click',e=>{if(e.target.closest('[data-close]'))close()});
+
+/* ---- 參觀進度、章節高亮、進場動畫 ---- */
+const CH=['works','skills','about','contact'],seen=new Set();
+const prog=()=>{$('prog').innerHTML=CH.map(c=>seen.has(c)?'<b>★</b>':'☆').join('')};prog();
+let toasted=false;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),4200)};
+const navA=[...document.querySelectorAll('.nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const id=e.target.closest('section').dataset.chap;
+  e.target.classList.add('in');navA.forEach(a=>a.classList.toggle('on',a.hash==='#'+id));
+  if(CH.includes(id)&&!seen.has(id)){seen.add(id);prog();if(seen.size===4&&!toasted){toasted=true;toast('★ 參觀完成！謝謝你走完整座老屋，歡迎來信聊聊。')}}}),{threshold:.45});
+document.querySelectorAll('.scene').forEach(s=>io.observe(s));
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');rv.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>rv.observe(el));
+const top=$('top');addEventListener('scroll',()=>top.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+
+/* ---- 桌機滑鼠視差 ---- */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.querySelectorAll('.scene').forEach(sc=>{const img=sc.querySelector('img');
+    sc.addEventListener('pointermove',e=>{const r=sc.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+      img.style.setProperty('--px',(-dx*18).toFixed(1)+'px');img.style.setProperty('--py',(-dy*12).toFixed(1)+'px');sc.classList.add('labels')});
+    sc.addEventListener('pointerleave',()=>{img.style.setProperty('--px','0px');img.style.setProperty('--py','0px');sc.classList.remove('labels')})})}
+else document.querySelectorAll('.scene').forEach(s=>s.classList.add('labels'));
+}
+</script>
+</body>
+</html>
