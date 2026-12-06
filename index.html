@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
-<link rel="preload" as="image" href="img/hero-1920.webp" imagesrcset="img/hero-960.webp 960w, img/hero-1920.webp 1920w" imagesizes="100vw">
+<link rel="preload" as="image" href="img/hall-1920.webp" imagesrcset="img/hall-960.webp 960w, img/hall-1920.webp 1920w" imagesizes="100vw">
 <style>
 /* VOICE: 夜裡走進一座台灣老屋，安靜、溫暖，像冒險遊戲的開場
    IDEA: 點擊式冒險：房間＝渲染場景，調查物件＝認識作品，找齊 9 個發現
@@ -49,7 +49,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;c
 .vp.out{opacity:0;transform:scale(1.06)}
 .vp.pre{opacity:0;transform:scale(.97);transition:none}
 .layer{position:relative}
-.layer img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.layer img,.layer video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.layer video{opacity:0;transition:opacity .6s;pointer-events:none}.layer video.on{opacity:1}
 .stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 55%,#05070c99 100%)}
 /* 熱點 */
 .hot{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;padding:0;min-width:44px}
@@ -77,7 +78,8 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;c
 /* 標題畫面 */
 .title{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;background:#05070c;transition:opacity .6s,visibility .6s}
 .title.off{opacity:0;visibility:hidden}
-.title img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%;animation:push 22s ease-out both}
+.title img,.title video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;animation:push 22s ease-out both}
+.title video{opacity:0;transition:opacity .8s}.title video.on{opacity:1}
 @keyframes push{from{scale:1}to{scale:1.08}}
 .title::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d101866,#0d101800 30%,#0d1018 92%)}
 .tin{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:0 max(5vw,20px) calc(clamp(28px,7vh,72px) + env(safe-area-inset-bottom))}
@@ -133,20 +135,20 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;c
 </header>
 
 <main class="stage" id="stage">
-  <div class="vp" id="vp"><div class="layer" id="layer"><img id="scene" alt="" draggable="false"><div id="hots"></div></div></div>
+  <div class="vp" id="vp"><div class="layer" id="layer"><img id="scene" alt="" draggable="false"><video id="mov" muted loop playsinline preload="none" aria-hidden="true"></video><div id="hots"></div></div></div>
   <nav class="exits" id="exits" aria-label="出口"></nav>
   <div class="swipe" id="swipe" aria-hidden="true">← 左右滑動看看 →</div>
   <button class="talk off" id="talk" type="button" aria-live="polite"><span class="who serif" id="who">卡力當</span><p id="say"></p><span class="more">點一下繼續 ▼</span></button>
 </main>
 
 <section class="title" id="title" aria-label="開始畫面">
-  <img src="img/hero-1920.webp" srcset="img/hero-960.webp 960w, img/hero-1920.webp 1920w" sizes="100vw" alt="夜晚的台灣老屋庭院，左右兩棟紅瓦平房的紙窗透出燈光" fetchpriority="high">
+  <img src="img/hall-1920.webp" srcset="img/hall-960.webp 960w, img/hall-1920.webp 1920w" sizes="100vw" alt="黃昏的台灣老屋庭院，左邊是亮著燈的工作室，右邊是掛著畫的展間" fetchpriority="high"><video id="tmov" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="tin">
     <div class="kick">3D 動畫師・影視特效・攝影機追蹤・AI 影像生成</div>
     <h1 class="serif">卡力當的老屋</h1>
     <p>一場點擊式探索。走進每個房間、調查發光的物件，找齊 9 個發現，認識我的作品與技能。</p>
     <div class="cta"><button class="btn" id="startBtn" type="button">開始探索</button><button class="btn ghost" id="quickBtn" type="button">快速瀏覽全部</button></div>
-    <p class="small">場景：台灣老屋 3D 模型｜作品縮圖為像素示意圖，非官方劇照</p>
+    <p class="small">場景：3D 建模與 AI 影片生成｜作品縮圖為像素示意圖，非官方劇照</p>
   </div>
 </section>
 
@@ -223,9 +225,9 @@ const ICON={look:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 
 /* ---- 房間 ---- */
 const ROOMS={
-  hall:{name:'庭院',img:'hero',fx:52,fy:60,
-    say:'夜裡的庭院很安靜。右邊是展間，左邊是工作室，穿過中間可以走到後院。發光的放大鏡可以調查，白色箭頭可以前往其他房間。',
-    hots:[{x:45,y:62,t:'石燈籠',look:'intro'},{x:73,y:55,t:'展間',go:'works'},{x:31,y:55,t:'工作室',go:'skills'},{x:53,y:49,t:'後院',go:'about'}],exits:[]},
+  hall:{name:'庭院',img:'hall',video:'hall',ar:1664/928,fx:52,fy:50,
+    say:'天色暗了，庭院很安靜。左邊是工作室，右邊是展間，圍牆後面還有一間老屋。發光的放大鏡可以調查，白色箭頭可以前往其他房間。',
+    hots:[{x:52,y:58,t:'發光的蘑菇',look:'intro'},{x:80,y:46,t:'展間',go:'works'},{x:27,y:47,t:'工作室',go:'skills'},{x:55,y:36,t:'後院',go:'about'}],exits:[]},
   works:{name:'展間',img:'gallery',fx:38,fy:45,
     say:'展間裡掛著三幅畫框，每一幅都是我參與過的作品。走近看看吧。',
     hots:P.map((p,i)=>({x:[30,46,63][i]??50,y:45,t:p.name.replace(/^.*?《/,'《'),look:'w'+i})),exits:[['hall','← 回庭院']]},
@@ -252,7 +254,7 @@ const abilHTML=()=>`<ul class="grid2">${S.abilities.map(([n,d])=>`<li><b>${esc(n
 const factsHTML=()=>`<ul class="grid2">${A.facts.map(f=>{const [k,v]=f.split('：');return `<li><span>${esc(k)}</span><b>${esc(v||'')}</b></li>`}).join('')}</ul>`;
 const mailHTML=()=>`<div class="mail"><code>${esc(C.email)}</code><button class="btn" data-copy type="button">複製信箱</button><a class="btn ghost" href="mailto:${esc(C.email)}">寫信給我</a></div>${linksHTML(C.links)}`;
 const LOOK={
-  intro:()=>`<div class="tag">石燈籠</div><h3 id="dlgT">燈籠下壓著一張紙條</h3><p>「歡迎來到我的老屋！我是卡力當，一名 3D 動畫師，做影視特效、攝影機追蹤，也做 AI 影像生成。」</p><p>「這座老屋藏著 ${LOOKS.length} 個可以調查的東西：展間有我的作品，工作室有我的工具，後院有我的故事。找齊它們，你就認識我了。」</p>`,
+  intro:()=>`<div class="tag">發光的蘑菇</div><h3 id="dlgT">蘑菇旁邊壓著一張紙條</h3><p>「歡迎來到我的老屋！我是卡力當，一名 3D 動畫師，做影視特效、攝影機追蹤，也做 AI 影像生成。」</p><p>「這座老屋藏著 ${LOOKS.length} 個可以調查的東西：展間有我的作品，工作室有我的工具，後院有我的故事。找齊它們，你就認識我了。」</p>`,
   tools:()=>`<div class="tag">電腦螢幕</div><h3 id="dlgT">螢幕上開著好多軟體</h3><p>這些是我常用的工具：</p>${toolsHTML()}`,
   abilities:()=>`<div class="tag">畫架</div><h3 id="dlgT">畫布上寫著我的能力</h3>${abilHTML()}`,
   about:()=>`<div class="tag">牆上的木框</div><h3 id="dlgT">關於我</h3>${A.text.map(t=>`<p>${esc(t)}</p>`).join('')}`,
@@ -268,7 +270,7 @@ let toastT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('o
 
 /* ---- 舞台排版：手機直式時圖片比畫面寬，可以左右滑 ---- */
 const vp=$('vp'),layer=$('layer'),img=$('scene'),hotsEl=$('hots');let cur=null;
-function layout(center){const W=vp.clientWidth,H=vp.clientHeight,r=16/9;let lw,lh;
+function layout(center){const W=vp.clientWidth,H=vp.clientHeight,r=(ROOMS[cur]&&ROOMS[cur].ar)||16/9;let lw,lh;
   if(W/H>r){lw=W;lh=W/r}else{lh=H;lw=H*r}
   layer.style.width=lw+'px';layer.style.height=lh+'px';
   const R=ROOMS[cur]||ROOMS.hall;layer.style.marginTop=((H-lh)*R.fy/100)+'px';
@@ -289,11 +291,20 @@ function speak(text){full=text;talk.classList.remove('off','done');clearInterval
 function hush(){clearInterval(typing);typing=null;talk.classList.add('off')}
 talk.addEventListener('click',()=>{if(typing){clearInterval(typing);typing=null;say.textContent=full;talk.classList.add('done')}else hush()});
 
+/* ---- 影片：有影片就播，沒有就用圖片；減少動態或省流量時只顯示圖片 ---- */
+const mov=$('mov'),tmov=$('tmov');
+const SAVE=!!(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||'')));
+const vsrc=v=>`video/${v}-${SAVE||Math.max(screen.width,screen.height)*(devicePixelRatio||1)<1100?'960':'1664'}.mp4`;
+function setVideo(el,v){el.classList.remove('on');el.onplaying=null;
+  if(!v||RM){el.removeAttribute('src');el.load();return}
+  const s=vsrc(v);if(!el.src.endsWith(s)){el.src=s}
+  el.onplaying=()=>el.classList.add('on');const p=el.play();p&&p.catch(()=>{})}
+setVideo(tmov,ROOMS.hall.video);
 /* ---- 進入房間 ---- */
 const visited=new Set();
 function build(id){const R=ROOMS[id];cur=id;
   img.srcset=`img/${R.img}-960.webp 960w, img/${R.img}-1920.webp 1920w`;img.src=`img/${R.img}-1920.webp`;
-  img.alt=R.name+'的場景';
+  img.alt=R.name+'的場景';setVideo(mov,R.video);
   hotsEl.innerHTML='';R.hots.forEach(h=>{const b=document.createElement('button');b.type='button';
     b.className='hot '+(h.go?'go':'look')+(h.look&&found.has(h.look)?' seen':'');b.style.left=h.x+'%';b.style.top=h.y+'%';
     b.innerHTML=`<i>${h.go?ICON.go:ICON.look}</i><span>${esc(h.go?'前往'+h.t:h.t)}</span>`;
@@ -306,7 +317,7 @@ function build(id){const R=ROOMS[id];cur=id;
   /* 預載相鄰房間 */
   R.hots.concat(R.exits.map(([to])=>({go:to}))).forEach(h=>{if(h.go){const im=new Image();im.srcset=`img/${ROOMS[h.go].img}-960.webp 960w, img/${ROOMS[h.go].img}-1920.webp 1920w`;im.sizes=img.sizes}})}
 function enter(id){if(!ROOMS[id])id='hall';
-  $('title').classList.add('off');
+  $('title').classList.add('off');tmov.pause();if(mov.src&&mov.paused&&!RM){const p=mov.play();p&&p.catch(()=>{})}
   if(id===cur){if(!visited.has(id)){visited.add(id);const R=ROOMS[id];setTimeout(()=>speak(R.say),RM?0:500);if(layout(true))setTimeout(()=>$('swipe').classList.add('on'),RM?0:700)}return}
   $('swipe').classList.remove('on');
   if(RM||!cur){build(id);return}
@@ -349,7 +360,7 @@ function quick(){open(`<div class="tag">快速瀏覽</div><h3 id="dlgT">卡力�
   <h4>能力</h4>${abilHTML()}<h4>常用工具</h4>${toolsHTML()}
   <h4>關於我</h4>${A.text.slice(1).map(t=>`<p>${esc(t)}</p>`).join('')}${factsHTML()}
   <h4>聯絡</h4><p>${esc(C.text)}</p>${mailHTML()}
-  <p class="small">場景：台灣老屋 3D 模型｜作品縮圖為像素示意圖，非官方劇照｜© 2026 卡力當</p>`,true)}
+  <p class="small">場景：3D 建模與 AI 影片生成｜作品縮圖為像素示意圖，非官方劇照｜© 2026 卡力當</p>`,true)}
 $('mapBtn').addEventListener('click',map);$('cnt').addEventListener('click',map);
 $('quickBtn').addEventListener('click',quick);
 $('startBtn').addEventListener('click',()=>goto('hall'));
@@ -358,10 +369,10 @@ if(found.size){$('startBtn').textContent=`繼續探索（${found.size}/${LOOKS.l
 
 /* ---- 網址 #房間（手機返回鍵＝回上一個房間） ---- */
 function route(){const id=location.hash.slice(1);
-  if(!id||!ROOMS[id]){close();$('title').classList.remove('off');document.title='卡力當｜3D 動畫師作品集';return}
+  if(!id||!ROOMS[id]){close();$('title').classList.remove('off');if(tmov.src){const p=tmov.play();p&&p.catch(()=>{})}document.title='卡力當｜3D 動畫師作品集';return}
   close();enter(id)}
 addEventListener('hashchange',route);
-if(location.hash&&ROOMS[location.hash.slice(1)]){route()}else{build('hall');hush();visited.delete('hall');$('swipe').classList.remove('on')}
+if(location.hash&&ROOMS[location.hash.slice(1)]){route()}else{build('hall');mov.pause();hush();visited.delete('hall');$('swipe').classList.remove('on')}
 }
 </script>
 </body>
